@@ -1,0 +1,217 @@
+:root {
+    --blue-color: #e7f0ff;
+    --green-color: #e6f9ef;
+    --pink-color: #ffe7f6;
+    --grey-color: #eee;
+
+    --bg-color: #f6f7f9;
+    --black-color: #222;
+    --muted-color: #9aa0a6;
+    --card-shadow: 0 8px 24px rgba(0,0,0,.06);
+
+    --padding: 12px;
+    --r: 16px;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html, body{
+    height: 100%;
+}
+body{
+    font-family:'Poppins','Source Sans 3',system-ui, -apple-system, sans-serif;
+    background: var(--bg-color);
+    color: var(--black-color);
+}
+.app{
+    max-width: 420px;
+    padding: 16px;
+    margin: 0 auto;
+}
+/* Header */
+header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 8px 0 12px;
+    padding: var(--padding);
+}
+.today {
+    font-size: 28px;
+    font-weight: 800;
+}
+.date-wrap {
+    color: var(--muted-color);
+    font-weight: 600;
+}
+.date {
+    margin-right: 6px;
+}
+/* Category */
+.category {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+.card{
+    background:#fff;
+    border-radius: var(--r);
+    padding: 14px 14px 12px;
+    box-shadow: var(--card-shadow);
+}
+.card.health {
+    background-color: var(--blue-color);
+}
+.card.work {
+    background-color: var(--green-color);
+}
+.card.mental{
+    background-color: var(--pink-color);
+}
+.card.others{
+    background-color: var(--grey-color);
+}
+
+.card-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.count{
+    font-weight: 600;
+    font-size: 18px;
+}
+.icon{
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,.06);
+    border-radius: 10px;
+}
+.title{
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+}
+/* tasks */
+.tasks ul {
+    list-style: none;
+}
+.tasks {
+    background: #fff;
+    border-bottom: 1px solid #ececec;
+    padding: 14px 4px;
+}
+.tasks .task{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 10px;
+    border-bottom: 1px solid #ececec;
+}
+.task label{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+.task input[type="checkbox"]{
+    accent-color: #222;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #c9c9c9;
+    border-radius: 4px;
+}
+.task input[type="checkbox"]:checked + .text{
+  color:#a0a0a0; text-decoration:line-through;
+}
+.badge{
+  display:inline-block; margin-left:30px; margin-top:8px; margin-bottom: 10px;
+  font-size:10px; letter-spacing:.6px;
+  padding:3px 6px; border-radius:6px; border:1px solid #dcdcdc; color:#777;
+}
+.subtasks{ margin:10px 0 0 30px; color:#666; font-size:13px; }
+.subtasks li{ margin:6px 0; }
+/*----btn-del-----*/
+.btn-del {
+    border: 0;
+    background: transparent;
+    padding: 5px;
+    cursor: pointer;
+}
+.btn-del:hover {
+    background: #f4f4f4; color: #333; 
+}
+
+/* floating action button */
+.plus{
+  position:fixed; right:24px; bottom:24px; width:56px; height:56px;
+  border-radius:50%; border:none; background:#222; color:#fff;
+  display:grid; place-items:center; box-shadow:0 10px 24px rgba(0,0,0,.2);
+  font-size:18px; cursor:pointer;
+}
+.plus:focus-visible{ outline:3px solid #7aa7ff; outline-offset:2px; }
+
+
+/* ----Modal------ */
+.modal {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, .35);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 16px; z-index: 1000;
+}
+.modal.open {
+    display: flex;
+}
+.modal__dialog {
+    width: 100%; max-width: 420px;
+    background: #fff; border-radius: var(--r);
+    box-shadow: var(--card-shadow);
+    padding: 16px;
+}
+.modal__dialog h2 {
+    margin: 4px 0 12px; 
+    font-size: 18px;
+}
+.field {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0;
+}
+.field__label {
+    font-size: 12px;
+    color: var(--muted-color);
+}
+.field input, .field select {
+    width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb;
+    border-radius: 8px; font-size: 14px; outline: none;
+}
+.field:focus, .filed select:focus {
+    border-color: #7aa7ff; box-shadow: 0 0 0 3px rgba(122,167,255,.2);
+}
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+.btn {
+    background: #222; color: #fff; border: none;
+    padding: 10px 14px; border-radius: 10px; cursor: pointer;
+}
+.btn--ghost {
+    background: transparent; color: #222; border: 1px solid #ddd;
+}
+
+/* ---badge 색상 --- */
+.badge.health{ border-color: #b8b2ff; color: #2b63c6; }
+.badge.work{ border-color:#b8edcf; color:#2a8a57; }
+.badge.mental{ border-color:#ffc3e8; color:#c45ea3; }
+.badge.others{ border-color:#dcdcdc; color:#777; }

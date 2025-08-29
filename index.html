@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double:wght@100..900&family=Nanum+Pen+Script&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <!--Modal-->
+    <div class="modal" id="addModal" aria-hidden="true">
+        <div class="modal__dialog" role="dialog" aria-modal="true">
+            <h2 id="addTitle">새 할 일 추가</h2>
+
+            <label class="field">
+                <span class="field__label">내용</span>
+                <input id="taskText" type="text" placeholder="무엇을 할까요?"/>
+            </label>
+
+            <label class="field">
+                <span class="field__label">카테고리</span>
+                <select id="taskCategory">
+                    <option value="HEALTH">HEALTH</option>
+                    <option value="WORK">WORK</option>
+                    <option value="MENTAL HEALTH">MENTAL HEALTH</option>
+                    <option value="OTHERS">OTHERS</option>
+                </select>
+            </label>
+
+            <div class="modal__actions">
+                <button type="button" class="btn btn--ghost" id="cancelAdd">취소</button>
+                <button type="button" class="btn" id="confirmAdd">추가</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="app">
+        <header class="app-header">
+            <h1 class="today">Today</h1>
+            <div class="date-wrap">
+                <span class="date">26</span>
+                <span class="month">Dec</span>
+            </div>
+        </header>
+
+        <section class="category">
+            <article class="card health">
+                <div class="card-top">
+                    <span class="count">6</span>
+                    <span class="icon"><i class="fa-solid fa-heart"></i></span>
+                </div>
+                <h3 class="title">Health</h3>
+            </article>
+
+            <article class="card work">
+                <div class="card-top">
+                    <span class="count">5</span>
+                    <span class="icon"><i class="fa-solid fa-briefcase"></i></span>
+                </div>
+                <h3 class="title">Work</h3>
+            </article>
+
+            <article class="card mental">
+                <div class="card-top">
+                    <span class="count">4</span>
+                    <span class="icon"><i class="fa-solid fa-star-of-life"></i></span>
+                </div>
+                <h3 class="title">Mental Health</h3>
+            </article>
+
+            <article class="card others">
+                <div class="card-top">
+                    <span class="count">13</span>
+                    <span class="icon"><i class="fa-solid fa-file"></i></span>
+                </div>
+                <h3 class="title">Others</h3>
+            </article>
+        </section>
+
+        <section class="tasks">
+            <ul>
+                <li class="task">
+                    <div class="task-left">
+                        <label>
+                            <input type="checkbox">
+                            <span class="text">Drink 8 glasses of water</span>
+                        </label>
+                        <span class="badge">HEALTH</span>
+                    </div>
+
+                    <button class="btn-del" aria-label="Delete task">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>
+
+                <li class="task">
+                    <div class="task-left">
+                        <label>
+                            <input type="checkbox">
+                            <span class="text">Edit the PDF</span>
+                        </label>
+                        <span class="badge">WORK</span>
+                    </div>
+
+                    <button class="btn-del" aria-label="Delete task">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>
+
+                <li class="task">
+                    <div class="task-left">
+                        <label>
+                            <input type="checkbox">
+                            <span class="text">Write in a gratitude journal</span>
+                        </label>
+                        <span class="badge">MENTAL HEALTH</span>
+                        <ul class="subtasks">
+                            <li>Get a notebook</li>
+                            <li>Follow the youtube tutorial</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-del" aria-label="Delete task">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>
+
+                <li class="task">
+                    <div class="task-left">
+                        <label>
+                            <input type="checkbox">
+                            <span class="text">Stretch everyday for 15 mins</span>
+                        </label>
+                        <span class="badge">HEALTH</span>
+                    </div>
+
+                    <button class="btn-del" aria-label="Delete task">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </li>
+            </ul>
+        </section>
+
+        <button class="plus">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </main>
+</body>
+</html>
